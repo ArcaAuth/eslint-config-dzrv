@@ -1,0 +1,69 @@
+{
+  "name": "eslint-config-dzrv",
+  "version": "1.0.0",
+  "description": "A comprehensive ESLint configuration for full-stack TypeScript projects (React + Node.js)",
+  "main": "src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "config",
+    "typescript",
+    "react",
+    "node",
+    "fullstack",
+    "javascript",
+    "code-quality"
+  ],
+  "author": "Dzrv Services LLP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arcaauth/eslint-config-dzrv.git"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@eslint/js": "^9.17.0",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-import-resolver-typescript": "^3.7.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-n": "^17.17.0",
+    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-unused-imports": "^4.1.4",
+    "globals": "^15.15.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "cd test && npx eslint .",
+    "test:validate": "node test/test-config.test.js",
+    "validate": "node -e \"import('./src/index.js').then(m => console.log('✅ Config loaded successfully!', Object.keys(m.configs).join(', '))).catch(e => { console.error('❌ Error:', e.message); process.exit(1); })\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
