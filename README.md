@@ -4,7 +4,7 @@ A comprehensive, opinionated ESLint configuration for modern full-stack TypeScri
 
 ## Features
 
-✨ **ESLint v9** compatible (flat config format)  
+✨ **ESLint v10** compatible (flat config format)  
 🎯 **Full-stack support** - Frontend (React) + Backend (Node.js)  
 📘 **TypeScript first** - Full TypeScript support with type-aware linting  
 🔒 **Security focused** - Built-in security rules  
@@ -16,7 +16,7 @@ A comprehensive, opinionated ESLint configuration for modern full-stack TypeScri
 ## Installation
 
 ```bash
-npm install --save-dev eslint-config-dzrv eslint@^9
+npm install --save-dev eslint-config-dzrv eslint@^10 typescript
 ```
 
 ## Usage
@@ -207,7 +207,8 @@ This config requires TypeScript projects to have a `tsconfig.json`. The config u
 
 ## Peer Dependencies
 
-- `eslint` ^9.0.0
+- `eslint` ^10.0.0
+- `typescript` >=5.0.0 <6.1.0 (optional; required only for TypeScript projects)
 
 ## Migration from ESLint v8
 

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-06-15
+
+### Changed (breaking)
+- **ESLint 10 required** — peer dependency moved from `^9.0.0` to `^10.0.0`. `@eslint/js` bumped to `^10.0.0`, which hard-pins ESLint 10; this is an ESLint-10-only release.
+- **TypeScript peer capped** to `>=5.0.0 <6.1.0` (aligns with `@typescript-eslint` 8.61's supported range; validated on TypeScript 6.0.3).
+- **Node engine** raised to `^20.19.0 || ^22.13.0 || >=24`.
+- Swapped `eslint-plugin-import` → **`eslint-plugin-import-x` `^4.16`** (the maintained ESLint-10-compatible fork). It is registered under the `import` plugin key, so all `import/*` rule names and inline-disable comments are unchanged. Resolver settings moved to `import-x/resolver-next` (via `createTypeScriptImportResolver`) plus `import-x/parsers` so `import/no-cycle` continues to work on TypeScript.
+- React and accessibility plugins now use ESLint-10-compatible forks: **`@arcaauth/eslint-plugin-react`** (patches the `context.getFilename()` removal on the `version: 'detect'` path) and **`@arcaauth/eslint-plugin-jsx-a11y`** (peer-range widen; no rule changes). Upstream PRs are open to retire these forks.
+- Bumped `@typescript-eslint/*` to `^8.61`, `eslint-plugin-react-hooks` to `^7`, `eslint-plugin-n` to `^18`, `eslint-plugin-security` to `^4`, and `eslint-import-resolver-typescript` to `^4`.
+
+### Fixed
+- Corrected the test harness config export (`test/eslint.config.js`) to consume the named `configs` export.
+
 ## [1.0.0] - 2025-01-14
 
 ### Added

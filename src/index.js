@@ -2,15 +2,16 @@
 import js from '@eslint/js';
 import tseslint from '@typescript-eslint/eslint-plugin';
 import tsparser from '@typescript-eslint/parser';
-import reactPlugin from 'eslint-plugin-react';
+import reactPlugin from '@arcaauth/eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import';
-import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
+import importPlugin from 'eslint-plugin-import-x';
+import jsxA11yPlugin from '@arcaauth/eslint-plugin-jsx-a11y';
 import nodePlugin from 'eslint-plugin-n';
 import promisePlugin from 'eslint-plugin-promise';
 import prettierConfig from 'eslint-config-prettier';
 import unusedImportsPlugin from 'eslint-plugin-unused-imports';
 import securityPlugin from 'eslint-plugin-security';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import globals from 'globals';
 
 /**
@@ -200,12 +201,19 @@ const typescriptConfig = {
     'import/extensions': 'off', // TypeScript handles this
   },
   settings: {
-    'import/resolver': {
-      typescript: {
+    // eslint-plugin-import-x reads resolver/parser settings under the
+    // `import-x/*` namespace regardless of the alias plugin key. The legacy
+    // `import/resolver` key is silently ignored, which disables no-cycle.
+    'import-x/resolver-next': [
+      createTypeScriptImportResolver({
         alwaysTryTypes: true,
         project: './tsconfig.json',
-      },
-      node: true,
+      }),
+    ],
+    // no-cycle needs a parser for the target .ts/.tsx files, otherwise the
+    // dependency crawler never traverses them and the rule silently never fires.
+    'import-x/parsers': {
+      '@typescript-eslint/parser': ['.ts', '.tsx'],
     },
   },
 };
